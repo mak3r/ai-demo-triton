@@ -1,0 +1,34 @@
+# The clients: one pod running N perf_analyzer processes at the same time, ALL sending to
+# the one Triton server. Each client sends a request and waits for the answer before
+# sending the next (concurrency 1), exactly like Act 1. The lesson 3 sweep uses one
+# client with a concurrency range instead.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ${JOB}
+  namespace: triton
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: perf
+          image: nvcr.io/nvidia/tritonserver:${TRITON_VERSION}-py3-sdk
+          command: ["bash", "-c"]
+          args:
+            - |
+              set -u
+              for i in $(seq 0 $((${CLIENTS} - 1))); do
+                perf_analyzer -m resnet50 -i grpc -u ${SERVER} \
+                  -b 1 --concurrency-range ${CONCURRENCY} \
+                  --measurement-interval ${MEASURE_MS} --stability-percentage 25 \
+                  -f /tmp/client-$i.csv > /tmp/client-$i.log 2>&1 &
+              done
+              wait
+              for i in $(seq 0 $((${CLIENTS} - 1))); do
+                echo "=== client $i log"; tail -40 /tmp/client-$i.log
+                echo "=== client $i csv"; cat /tmp/client-$i.csv
+                echo "=== end"
+              done

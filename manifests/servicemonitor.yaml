@@ -1,0 +1,14 @@
+# Prometheus scrapes Triton's own metrics (port 8002): nv_inference_count,
+# nv_inference_exec_count (their ratio is the average batch size),
+# nv_inference_queue_duration_us, nv_inference_compute_infer_duration_us, ...
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: triton
+  namespace: triton
+spec:
+  selector:
+    matchLabels: { app: triton }
+  endpoints:
+    - port: metrics
+      interval: 5s

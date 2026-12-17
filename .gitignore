@@ -1,0 +1,8 @@
+.env
+.platform/
+*.log
+.DS_Store
+
+# benchmark output (keep the folder)
+results/*
+!results/.gitkeep

@@ -1,0 +1,25 @@
+# The starting model config: batching OFF (max_batch_size 1). The Act 2 phases replace it
+# live through Triton's model load API (scripts/lib.sh set_batching), with no pod restart.
+# TensorRT (through ONNX Runtime) handles changing batch sizes well; lesson 2 explains why
+# that matters. The engine is built at load (~15 s on an L4) and cached in /models/trt-cache.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: resnet50-config
+  namespace: triton
+data:
+  config.pbtxt: |
+    name: "resnet50"
+    backend: "onnxruntime"
+    max_batch_size: 1
+    instance_group [ { kind: KIND_GPU, count: 1 } ]
+    optimization { execution_accelerators { gpu_execution_accelerator: [ {
+      name: "tensorrt"
+      parameters { key: "precision_mode" value: "FP32" }
+      parameters { key: "max_workspace_size_bytes" value: "1073741824" }
+      parameters { key: "trt_engine_cache_enable" value: "true" }
+      parameters { key: "trt_engine_cache_path" value: "/models/trt-cache" }
+      parameters { key: "trt_profile_min_shapes" value: "data:1x3x224x224" }
+      parameters { key: "trt_profile_opt_shapes" value: "data:4x3x224x224" }
+      parameters { key: "trt_profile_max_shapes" value: "data:${MAX_BATCH_SIZE}x3x224x224" }
+    } ] } }
