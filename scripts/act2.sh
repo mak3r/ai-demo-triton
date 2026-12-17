@@ -10,7 +10,7 @@ require_cmds kubectl jq curl awk
 use_kubeconfig
 
 : "${GOOD_DELAY_US:=500}" "${GOOD_PREFERRED:=4,8}" "${SLOW_DELAY_US:=20000}" "${SLOW_PREFERRED:=8}"
-: "${ACT1_RESULTS_DIR:=../demo-gpu-operator/results}"
+: "${ACT1_RESULTS_DIR:=../ai-demo-gpu-operator/results}"
 # ACCEL=cuda reruns the phases on ONNX Runtime's CUDA provider (Act 1's backend) to show the
 # batch-size re-tuning pitfall; its results go to a separate file.
 SUFFIX="$TARGET"; [[ "${ACCEL:-tensorrt}" == tensorrt ]] || SUFFIX="$TARGET-$ACCEL"
@@ -81,7 +81,7 @@ report() {
     ' "$RESULTS"
     echo
   else
-    dim "No Act 1 results at $ACT1_RESULTS (run 'make act1 TARGET=$TARGET' in demo-gpu-operator for the side-by-side table)."
+    dim "No Act 1 results at $ACT1_RESULTS (run 'make act1 TARGET=$TARGET' in ai-demo-gpu-operator for the side-by-side table)."
   fi
   dim "raw: $RESULTS (perf_analyzer logs: results/act2-$SUFFIX-<phase>.log)"
 }

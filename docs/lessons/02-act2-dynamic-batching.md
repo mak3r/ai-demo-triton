@@ -62,7 +62,7 @@ make act2-report       # print the tables again
 ACCEL=cuda make act2   # optional: the same phases on Act 1's backend, to show the surprise
 ```
 Starting Act 2 removes Act 1's servers and turns time-slicing off. Act 1's results stay in
-demo-gpu-operator's `results/`. Between phases, the model is reloaded with a new config through
+ai-demo-gpu-operator's `results/`. Between phases, the model is reloaded with a new config through
 Triton's API (`POST /v2/repository/models/resnet50/load`), which takes about a second and needs no pod restart.
 
 | Phase | Clients | Config | Question |

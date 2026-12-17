@@ -1,5 +1,5 @@
 # shellcheck shell=bash
-# Common setup for demo-triton scripts.
+# Common setup for ai-demo-triton scripts.
 DEMO_DIR="${DEMO_DIR:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 PLATFORM_DIR="${PLATFORM_DIR:-$DEMO_DIR/.platform}"
 [[ -f "$PLATFORM_DIR/lib/common.sh" ]] || { echo "platform not found at $PLATFORM_DIR: run 'make platform'" >&2; exit 1; }
@@ -109,7 +109,7 @@ set_batching() { # off | on <delay_us> <preferred>
 # server on ONE whole GPU.
 claim_whole_gpu() {
   if kubectl get ns act1 >/dev/null 2>&1; then
-    log "removing Act 1's servers (namespace act1, from demo-gpu-operator); its results stay on disk"
+    log "removing Act 1's servers (namespace act1, from ai-demo-gpu-operator); its results stay on disk"
     kubectl delete ns act1 --wait=true >/dev/null
   fi
   local phys; phys="$(physical_gpus)"

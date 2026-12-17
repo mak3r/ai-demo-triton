@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Install what demo-triton needs: monitoring (optional), the GPU Operator, and one Triton server.
-# Re-runnable; anything already installed (e.g. by demo-gpu-operator) is kept as it is.
+# Install what ai-demo-triton needs: monitoring (optional), the GPU Operator, and one Triton server.
+# Re-runnable; anything already installed (e.g. by ai-demo-gpu-operator) is kept as it is.
 source "$(dirname "$0")/lib.sh"
 require_cmds helm kubectl jq curl
 use_kubeconfig

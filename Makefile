@@ -1,4 +1,4 @@
-# demo-triton: NVIDIA Triton Inference Server on SUSE RKE2 (AWS) or k3s (laptop).
+# ai-demo-triton: NVIDIA Triton Inference Server on SUSE RKE2 (AWS) or k3s (laptop).
 #   make help
 # Local platform development:  make all PLATFORM_DIR=../ai-demo-platform
 

@@ -7,15 +7,15 @@ Each lesson stands alone and has the same parts:
 - **What to observe**, a **knowledge check** (answers folded), and **reset** steps.
 
 Run `make install` first. Lesson 2 compares against Act 1, so run `make act1` in
-[demo-gpu-operator](https://github.com/mak3r/demo-gpu-operator) on the same target beforehand.
+[ai-demo-gpu-operator](https://github.com/mak3r/ai-demo-gpu-operator) on the same target beforehand.
 
 | # | Lesson | Video | Lab | Command |
 |---|--------|-------|-----|---------|
-| ← | **Act 1: four clients, one GPU**, in [demo-gpu-operator](https://github.com/mak3r/demo-gpu-operator/blob/main/docs/lessons/06-act1-four-clients-one-gpu.md) | 3 min | 15 min | `make act1` (there) |
+| ← | **Act 1: four clients, one GPU**, in [ai-demo-gpu-operator](https://github.com/mak3r/ai-demo-gpu-operator/blob/main/docs/lessons/06-act1-four-clients-one-gpu.md) | 3 min | 15 min | `make act1` (there) |
 | 1 | [Triton in three minutes](01-triton-in-three-minutes.md) | 3 min | 5 min | `make lesson L=1` |
 | 2 | [Act 2: four clients, one Triton server](02-act2-dynamic-batching.md) | 3 min | 10 min | `make act2` |
 | 3 | [Finding the knee: a concurrency sweep](03-finding-the-knee.md) | 3 min | 10 min | `make sweep` |
-| → | **LLMs batch differently: continuous batching**, in demo-vllm | | | *(planned)* |
+| → | **LLMs batch differently: continuous batching**, in ai-demo-vllm | | | *(planned)* |
 
 **Acts 1 and 2** are a pair: the same 4 clients, the same model, the same measurements. Record the
 Act 2 video as "what changed since Act 1".

@@ -1,11 +1,11 @@
-# demo-triton
+# ai-demo-triton
 
 Learn and teach **NVIDIA Triton Inference Server**: how one server serves many clients, and how
 **dynamic batching** turns many small requests into work that fills a GPU. It runs on **SUSE RKE2 +
 SLES 16** (AWS g6.xlarge, NVIDIA L4) or **k3s on openSUSE Tumbleweed** (RTX 4060 laptop).
 
 Part of the [ai-demo-platform](https://github.com/mak3r/ai-demo-platform) series. It continues
-from [demo-gpu-operator](https://github.com/mak3r/demo-gpu-operator)'s **Act 1** (four clients,
+from [ai-demo-gpu-operator](https://github.com/mak3r/ai-demo-gpu-operator)'s **Act 1** (four clients,
 four servers, one time-sliced GPU). This repo is **Act 2**: the same four clients and the same model,
 served by **one** Triton server.
 
@@ -38,7 +38,7 @@ them with `make prereqs` (add `TARGET=laptop` for the laptop).
 
 ## Run it
 ```bash
-git clone git@github.com:mak3r/demo-triton.git && cd demo-triton
+git clone git@github.com:mak3r/ai-demo-triton.git && cd ai-demo-triton
 make platform                    # fetches ai-demo-platform at PLATFORM_REF into .platform/
 cp .platform/.env.example .env   # fill in SCC_REGCODE, AWS_PROFILE, ...
 make all                         # prereqs, cluster, monitoring + GPU Operator (if missing), Triton, tests
@@ -49,8 +49,8 @@ make clean                       # remove Triton and destroy the cluster
 ```
 Laptop: add `TARGET=laptop` to each command, or put it in `.env`.
 
-**For the Act 1 vs Act 2 table**, run `make act1` in demo-gpu-operator first, on the same target. Act 2
-reads `../demo-gpu-operator/results/act1-<target>.csv` (`ACT1_RESULTS_DIR` in `config.env`).
+**For the Act 1 vs Act 2 table**, run `make act1` in ai-demo-gpu-operator first, on the same target. Act 2
+reads `../ai-demo-gpu-operator/results/act1-<target>.csv` (`ACT1_RESULTS_DIR` in `config.env`).
 Starting Act 2 removes Act 1's servers and turns time-slicing off, because Act 2 uses one whole GPU.
 
 The cluster is shared with the other demos (`CLUSTER_NAME=aidemo`). `make uninstall` removes only the

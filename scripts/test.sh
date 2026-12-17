@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Assert that demo-triton works. Exits non-zero on the first failure.
+# Assert that ai-demo-triton works. Exits non-zero on the first failure.
 source "$(dirname "$0")/lib.sh"
 require_cmds kubectl jq curl
 use_kubeconfig
-log "testing demo-triton on $CLUSTER_NAME-$TARGET"
+log "testing ai-demo-triton on $CLUSTER_NAME-$TARGET"
 pass=0
 check() { local name="$1"; shift; if "$@"; then ok "$name"; pass=$((pass+1)); else die "FAILED: $name"; fi; }
 
