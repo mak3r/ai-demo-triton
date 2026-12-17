@@ -1,6 +1,6 @@
 # Lesson 2, Act 2: four clients, one Triton server (dynamic batching)
 
-> **Status: verified on AWS (L4, RKE2 v1.37.3, driver 595, Triton 26.11) on 2026-12-17.** The laptop has not been run yet.
+> **Status: verified on AWS (L4, RKE2 v1.37.3, driver 595) and on the laptop (RTX 4060 8 GB, k3s v1.37.3, driver 580), with Triton 26.11, on 2026-12-17.**
 
 **Video** ~3 min · **Lab** ~10 min · `make act2`
 
@@ -91,6 +91,26 @@ Triton's API (`POST /v2/repository/models/resnet50/load`), which takes about a s
 | p50 latency (ms) | 7.72 | 4.50 | 0.58× |
 | p95 latency (ms) | 10.76 | 5.19 | 0.48× |
 | GPU memory (MiB) | 2135 | 546 | **0.26×** |
+
+**Laptop, RTX 4060 Laptop GPU (8 GB)**, same workload and backend:
+
+| Phase | img/s | p50 ms | p95 ms | avg batch | GPU memory MiB |
+|-------|------:|-------:|-------:|----------:|---------------:|
+| off | 522.8 | 7.64 | 7.75 | 1.00 | 471 |
+| **on** | **652.2** | **6.21** | **6.32** | **2.00** | 471 |
+| small | 515.1 | 7.77 | 7.87 | 1.00 | 471 |
+| on1 | 309.9 | 3.18 | 3.72 | 1.00 | 471 |
+| wait1 | 42.4 | 23.55 | 24.16 | 1.00 | 471 |
+
+| Laptop | Act 1: 4 servers | Act 2: 1 server | Act 2 / Act 1 |
+|---|---:|---:|---:|
+| Total throughput (img/s) | 344.3 | 652.2 | **1.89×** |
+| p50 latency (ms) | 11.97 | 6.21 | 0.52× |
+| GPU memory (MiB) | 1783 | 471 | **0.26×** |
+
+Both GPUs show the same shape: about 1.7–1.9× Act 1's throughput, about half the latency, and a quarter of the memory.
+On the laptop, batching adds less on top of "off" (1.25× vs 1.68× on the L4): a batch of 2 costs the smaller
+GPU more compute time (2.9 ms vs 1.9 ms).
 
 **Headlines for the video:**
 - **Consolidation alone matches Act 1.** One server with batching off (514 img/s) does as well as four
