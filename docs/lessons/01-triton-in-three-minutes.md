@@ -1,6 +1,6 @@
 # Lesson 1: Triton in three minutes
 
-> **Status: verified on AWS (L4) on 2026-12-17.**
+> **Status: verified on AWS (L4) and the laptop (RTX 4060) on 2026-12-17.** One client, no batching: ≈ 397 img/s (L4), ≈ 386 img/s (RTX 4060). Inference count = execution count on both.
 
 **Video** ~3 min · **Lab** ~5 min · `make lesson L=1`
 
