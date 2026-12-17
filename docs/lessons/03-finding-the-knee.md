@@ -1,6 +1,6 @@
 # Lesson 3: Finding the knee (a concurrency sweep)
 
-> **Status: verified on AWS (L4) on 2026-12-17.**
+> **Status: verified on AWS (L4) and the laptop (RTX 4060) on 2026-12-17.**
 
 **Video** ~3 min · **Lab** ~10 min · `make sweep`
 
@@ -51,6 +51,20 @@ make sweep          # batching off, then on; prints the table, writes results/sw
 | 10 | 507.7 | 20.39 | 1190.8 | 11.47 |
 | 13 | 506.9 | 26.28 | 1260.9 | 13.73 |
 | 16 | 505.0 | 32.80 | **1263.0** | 16.41 |
+
+Laptop, RTX 4060 Laptop GPU (8 GB):
+
+| In flight | off: img/s | off: p95 ms | on: img/s | on: p95 ms |
+|----------:|-----------:|------------:|----------:|-----------:|
+| 1 | 380.7 | 3.08 | 333.0 | 3.29 |
+| 4 | 516.8 | 7.87 | 644.2 | 6.42 |
+| 7 | 514.7 | 13.72 | 745.7 | 12.99 |
+| 10 | 511.1 | 19.75 | 775.5 | 16.80 |
+| 13 | 508.1 | 26.00 | 779.1 | 23.30 |
+| 16 | 506.2 | 31.94 | **779.3** | 22.13 |
+
+The smaller GPU fills sooner. Its knee is around 7–10 in flight, at about 1.5× the off curve, against
+2.5× on the L4. **Batching's payoff depends on how much idle width the GPU has.**
 
 ## What to observe
 - **At concurrency 1, batching costs a little** (400 vs 326 img/s): the 500 µs wait buys nothing when

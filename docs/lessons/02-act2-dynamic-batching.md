@@ -126,10 +126,10 @@ The first run used Act 1's backend, ONNX Runtime with its CUDA provider. Turning
 throughput instead of raising it. In the first measurement it dropped to 32 img/s. With
 `ACCEL=cuda make act2` on the same L4:
 
-| CUDA provider | img/s | p95 ms |
-|---|---:|---:|
-| off | 461.9 | 9.65 |
-| on (batching) | **182.8** | **123.13** |
+| CUDA provider | L4 img/s | L4 p95 ms | RTX 4060 img/s | RTX 4060 p95 ms |
+|---|---:|---:|---:|---:|
+| off | 461.9 | 9.65 | 339.3 | 11.78 |
+| on (batching) | **182.8** | **123.13** | **44.4** | **91.97** |
 
 Triton's per-batch-size statistics (`GET /v2/models/resnet50/stats`, `batch_stats`) showed why. Runs at
 the same batch size as the one before took about 3.6 ms. **Every change of batch size cost about 60 ms.**
